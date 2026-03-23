@@ -44,7 +44,11 @@ static  inline int decrypt_string(const char *ciphertext_hex, const char *key, c
     /* Not crypted */
     if(cipher_len <= 0 || (cipher_len % DECRYPT_BLOCK_SIZE) != 0) 
     {
-        strcpy(plaintext, ciphertext_hex);
+        size_t len = strlen(ciphertext_hex);
+        if (len >= DECRYPT_BUFFER_SIZE) {
+            return -1;
+        }
+        memcpy(plaintext, ciphertext_hex, len + 1);
         return 0;
     }
 
@@ -70,7 +74,12 @@ static  inline int decrypt_string(const char *ciphertext_hex, const char *key, c
     return 0;
 
 err:
-    strcpy(plaintext, ciphertext_hex);
+    {
+        size_t len = strlen(ciphertext_hex);
+        if (len < DECRYPT_BUFFER_SIZE) {
+            memcpy(plaintext, ciphertext_hex, len + 1);
+        }
+    }
     EVP_CIPHER_CTX_free(ctx);
     return -1;
 }
