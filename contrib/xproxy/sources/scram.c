@@ -1034,11 +1034,11 @@ od_retcode_t od_scram_verify_client_proof_debug(od_scram_state_t *scram_state,
         char server_key_str[OD_SCRAM_MAX_KEY_LEN * 2 + 1];
 
         for (int i = 0; i < OD_SCRAM_MAX_KEY_LEN; i++) {
-            sprintf(client_stored_key_str + i * 2, "%02x", client_stored_key[i]);
-            sprintf(client_key_str + i * 2, "%02x", client_key[i]);
-            sprintf(client_signature_str + i * 2, "%02x", client_signature[i]);
-            sprintf(scram_state_stored_key_str + i * 2, "%02x", scram_state->stored_key[i]);
-            sprintf(server_key_str + i * 2, "%02x", scram_state->server_key[i]);
+            snprintf(client_stored_key_str + i * 2, 3, "%02x", client_stored_key[i]);
+            snprintf(client_key_str + i * 2, 3, "%02x", client_key[i]);
+            snprintf(client_signature_str + i * 2, 3, "%02x", client_signature[i]);
+            snprintf(scram_state_stored_key_str + i * 2, 3, "%02x", scram_state->stored_key[i]);
+            snprintf(server_key_str + i * 2, 3, "%02x", scram_state->server_key[i]);
         }
 		
 		od_log(logger, "auth", NULL, NULL, "=== SCRAM STATE DUMP ===");
